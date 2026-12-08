@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Linq;
+using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 
 public class Gene : MonoBehaviour
 {
@@ -48,61 +50,60 @@ public class Gene : MonoBehaviour
 
     public void Move()
     {
-        
-        if (score <= 0.3f) return;
+        rigidBody2D = this.AddComponent<Rigidbody2D>();
+        if (score == -1.0f) return;
 
         Vector2 nextStep = Vector2.MoveTowards(rigidBody2D.position,pos, moveSpeed * Time.fixedDeltaTime);
         rigidBody2D.MovePosition(nextStep);
     }
 
-    public float CalculateFitness(Vector3 candidatePos)
+    public bool CalculateCanBeSeen()
     {
-        pos = candidatePos;
+        pDotA = Vector3.Dot(player.transform.right, player.transform.right - transform.right);
+        canBeSeen = pDotA >= 0.0f;
+        return canBeSeen;
+
+    }
+    public float CalculateFitness(Vector3 candidatePos, Vector3 candidateRight)
+    {
+        player = GameObject.FindGameObjectWithTag("Player");
+        Vector3 pos = candidatePos;
         Vector3 playerPos = player.transform.position;
-        distanceToPlayer = Vector3.Distance(playerPos, pos);
+        float distanceToPlayer = Vector3.Distance(playerPos, pos);
 
-        if (distanceToPlayer > 5.0f)
+        Vector3 dirToTarget = (pos - playerPos).normalized;
+
+        float dotForward = Vector3.Dot(player.transform.forward, dirToTarget);
+        float dotRight = Vector3.Dot(player.transform.right, dirToTarget);
+        float dotUp = Vector3.Dot(player.transform.up, dirToTarget);
+
+        float halfFovAngle = 45f;
+        bool isInFov = dotForward >= Mathf.Cos(halfFovAngle * Mathf.Deg2Rad);
+
+        
+        canBeSeen = false;
+
+        if (distanceToPlayer <= 10.0f && isInFov)
         {
-            canBeSeen = false;
-            score = -1.0f;
-            return score;
+            if (!Physics.Linecast(playerPos, pos, obstacleMask))
+            {
+                canBeSeen = true;
+            }
         }
-        Vector2 moveDir = ((Vector2)pos - rigidBody2D.position);
-        RaycastHit2D pathBlocked = Physics2D.CircleCast(rigidBody2D.position,0.35f, moveDir.normalized,moveDir.magnitude,obstacleMask);
-        if (pathBlocked.collider != null && pathBlocked.collider.gameObject != player)
-        {
-            score = -1.0f;
-            return score;
-        }
-
-        Vector3 dirFromPlayer = (pos - playerPos).normalized;
-        pDotA = Vector3.Dot(player.transform.right, dirFromPlayer);
-        pDotR = Vector3.Dot(-player.transform.right, dirFromPlayer);
-        pDotU = Vector3.Dot(player.transform.up, dirFromPlayer);
-        pDotUI = Vector3.Dot(-player.transform.up, dirFromPlayer);
-
-
-        canBeSeen = ((pDotU >= 0.0f && pDotA >= 0.0f) || (pDotR >= 0.0f && pDotUI >= 0.0f));
 
         if (canBeSeen)
         {
-            score = -1.0f;
-            return score;
+            return -1.0f;
         }
 
-        float[] stealthScore = new float[4] { pDotA, pDotR, pDotU, pDotUI } ;
-        float sum = 0.0f;
-        int i = 0;
-        foreach (var s in stealthScore)
-        {
-            stealthScore[i] =  s >= 0.0f ? -s : 0.8f;
-            sum += stealthScore[i];
-            i++;
-        }
-        sum /= 4.0f;
+        float behindScore = (-dotForward + 1.0f) * 0.5f;
+        float lateralStealth = 1.0f - Mathf.Abs(dotRight);
+        float verticalStealth = 1.0f - Mathf.Abs(dotUp);
+
+        float stealthScore = (behindScore * 0.6f) + (lateralStealth * 0.2f) + (verticalStealth * 0.2f);
         float distanceScore = 1.0f - Mathf.Clamp01(Mathf.Abs(distanceToPlayer - 2.5f) / 5.0f);
 
-        score = (sum * 0.7f) + (distanceScore * 0.3f);
+        float score = (stealthScore * 0.7f) + (distanceScore * 0.3f);
         return score;
     }
 
