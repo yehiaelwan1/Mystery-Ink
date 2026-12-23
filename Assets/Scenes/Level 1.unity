@@ -2474,7 +2474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprite: {fileID: 0}
-  _poolingSystem: {fileID: 740673665}
+  _poolingSystem: {fileID: 0}
   _sprayParticles: {fileID: 209439354}
   splat: {fileID: 2273730063451063855, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
   player: {fileID: 1408952892}
@@ -5893,7 +5893,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 00000000i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -5908,6 +5908,9 @@ MonoBehaviour:
   m_ShadowSoftnessFalloffIntensity: 0.5
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
   m_LocalBounds:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
@@ -7174,18 +7177,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   population:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1335883500}
+  - {fileID: 2042662829}
+  - {fileID: 994156953}
+  - {fileID: 2049348898}
   bestGenes: []
   bestGenesCount: 4
   loopCount: 10
+  mutationRate: 0.3
+  runTick: 0.01
 --- !u!4 &815028320
 Transform:
   m_ObjectHideFlags: 0
@@ -8170,14 +8170,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 1408952892}
   rigidBody2D: {fileID: 994156952}
-  canBeSeen: 1
+  canBeSeen: 0
+  jumpScare: 0
   pDotA: 0
   pDotR: 0
   pDotU: 0
   pDotUI: 0
-  minOffset: 1
-  middleOffset: 2
-  maxOffset: 3
+  minOffset: -1.5
+  middleOffset: 0
+  maxOffset: 1.5
   scalarMin: 1
   scalarMiddle: 2
   scalarMax: 3
@@ -8186,9 +8187,11 @@ MonoBehaviour:
   isColliding: 0
   pos: {x: 0, y: 0, z: 0}
   distanceToPlayer: 0
+  minDistanceToPlayer: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8
+  mutationStrength: 0.4
 --- !u!212 &994156954
 SpriteRenderer:
   serializedVersion: 3
@@ -11079,6 +11082,7 @@ MonoBehaviour:
   player: {fileID: 1408952892}
   rigidBody2D: {fileID: 1335883499}
   canBeSeen: 0
+  jumpScare: 0
   pDotA: 0
   pDotR: 0
   pDotU: 0
@@ -11094,9 +11098,11 @@ MonoBehaviour:
   isColliding: 0
   pos: {x: 0, y: 0, z: 0}
   distanceToPlayer: 0
+  minDistanceToPlayer: 5
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8
+  mutationStrength: 0.1
 --- !u!212 &1335883501
 SpriteRenderer:
   serializedVersion: 3
@@ -12038,6 +12044,7 @@ MonoBehaviour:
       m_Action: Move
       m_Flags: 8
     m_Flags: 0
+    m_Priority: 0
   E:
     m_Name: E
     m_Type: 0
@@ -12055,6 +12062,7 @@ MonoBehaviour:
       m_Action: E
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
 --- !u!50 &1408952899
 Rigidbody2D:
   serializedVersion: 5
@@ -15793,7 +15801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprite: {fileID: 5271594480164045259, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
-  _poolingSystem: {fileID: 740673665}
+  _poolingSystem: {fileID: 0}
   _sprayParticles: {fileID: 1686322157}
   splat: {fileID: 2273730063451063855, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
   player: {fileID: 1408952892}
@@ -16304,7 +16312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprite: {fileID: 5271594480164045259, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
-  _poolingSystem: {fileID: 740673665}
+  _poolingSystem: {fileID: 0}
   _sprayParticles: {fileID: 1713250665}
   splat: {fileID: 2273730063451063855, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
   player: {fileID: 1408952892}
@@ -18446,7 +18454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sprite: {fileID: 5271594480164045259, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
-  _poolingSystem: {fileID: 740673665}
+  _poolingSystem: {fileID: 0}
   _sprayParticles: {fileID: 1904912061}
   splat: {fileID: 2273730063451063855, guid: 1960968e981e51640a5fd93b9c5b87ee, type: 3}
   player: {fileID: 1408952892}
@@ -18967,6 +18975,7 @@ MonoBehaviour:
   player: {fileID: 1408952892}
   rigidBody2D: {fileID: 2042662828}
   canBeSeen: 1
+  jumpScare: 0
   pDotA: 0
   pDotR: 0
   pDotU: 0
@@ -18975,16 +18984,18 @@ MonoBehaviour:
   middleOffset: 2
   maxOffset: 3
   scalarMin: 1
-  scalarMiddle: 1
-  scalarMax: 1
+  scalarMiddle: 2
+  scalarMax: 3
   score: 0
-  moveSpeed: 10
+  moveSpeed: 20
   isColliding: 0
   pos: {x: 0, y: 0, z: 0}
   distanceToPlayer: 0
+  minDistanceToPlayer: 2
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8
+  mutationStrength: 0.2
 --- !u!212 &2042662830
 SpriteRenderer:
   serializedVersion: 3
@@ -19509,13 +19520,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2049348895}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -63.8, y: 0.9, z: 0.17943597}
+  m_LocalRotation: {x: -0, y: -0, z: 0.040731627, w: 0.9991701}
+  m_LocalPosition: {x: -63.8, y: 0.9000001, z: 0.17943597}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1434617812}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 4.669}
 --- !u!50 &2049348897
 Rigidbody2D:
   serializedVersion: 5
@@ -19558,6 +19569,7 @@ MonoBehaviour:
   player: {fileID: 1408952892}
   rigidBody2D: {fileID: 2049348897}
   canBeSeen: 0
+  jumpScare: 0
   pDotA: 0
   pDotR: 0
   pDotU: 0
@@ -19573,9 +19585,11 @@ MonoBehaviour:
   isColliding: 0
   pos: {x: 0, y: 0, z: 0}
   distanceToPlayer: 0
+  minDistanceToPlayer: 10
   obstacleMask:
     serializedVersion: 2
     m_Bits: 8
+  mutationStrength: 0.8
 --- !u!212 &2049348899
 SpriteRenderer:
   serializedVersion: 3
